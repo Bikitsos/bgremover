@@ -8,6 +8,9 @@ PROJECT_DIR=$(cd -- "${SCRIPT_DIR}/.." && pwd)
 POD_NAME=${POD_NAME:-background-remover-stack}
 APP_IMAGE=${APP_IMAGE:-localhost/background-remover:latest}
 APP_CONTAINER_NAME=${APP_CONTAINER_NAME:-background-remover}
+CF_CONTAINER_NAME=${CF_CONTAINER_NAME:-background-remover-cloudflared}
+CF_IMAGE=${CF_IMAGE:-docker.io/cloudflare/cloudflared:latest}
+CF_TUNNEL_TOKEN=${CF_TUNNEL_TOKEN:-}
 HOST_PORT=${HOST_PORT:-8000}
 SYSTEMD_USER_DIR=${XDG_CONFIG_HOME:-${HOME}/.config}/systemd/user
 SYSTEMD_POD_UNIT=${SYSTEMD_POD_UNIT:-pod-${POD_NAME}.service}
@@ -84,6 +87,26 @@ remove_existing_stack() {
     fi
 }
 
+move_generated_unit() {
+    local temp_dir=$1
+    local unit_name=$2
+
+    if [[ -f "${temp_dir}/${unit_name}" ]]; then
+        mv "${temp_dir}/${unit_name}" "${SYSTEMD_USER_DIR}/"
+    fi
+}
+
+create_pod() {
+    echo "Creating pod ${POD_NAME}..."
+
+    if [[ -n "${CF_TUNNEL_TOKEN}" ]]; then
+        podman pod create --name "${POD_NAME}"
+        return 0
+    fi
+
+    podman pod create --name "${POD_NAME}" -p "${HOST_PORT}:8000"
+}
+
 install_systemd_units() {
     local temp_dir
 
@@ -101,8 +124,9 @@ install_systemd_units() {
             --restart-sec "${SYSTEMD_RESTART_SEC}"
     )
 
-    mv "${temp_dir}/pod-${POD_NAME}.service" "${SYSTEMD_USER_DIR}/"
-    mv "${temp_dir}/container-${APP_CONTAINER_NAME}.service" "${SYSTEMD_USER_DIR}/"
+    move_generated_unit "${temp_dir}" "pod-${POD_NAME}.service"
+    move_generated_unit "${temp_dir}" "container-${APP_CONTAINER_NAME}.service"
+    move_generated_unit "${temp_dir}" "container-${CF_CONTAINER_NAME}.service"
     rm -rf "${temp_dir}"
 
     echo "Handing the stack over to systemd..."
@@ -136,6 +160,16 @@ main() {
         --pod "${POD_NAME}" \
         "${APP_IMAGE}"
 
+    if [[ -n "${CF_TUNNEL_TOKEN}" ]]; then
+        echo "Starting cloudflared container ${CF_CONTAINER_NAME}..."
+        podman run -d \
+            --name "${CF_CONTAINER_NAME}" \
+            --pod "${POD_NAME}" \
+            --pull always \
+            "${CF_IMAGE}" \
+            tunnel --no-autoupdate run --token "${CF_TUNNEL_TOKEN}"
+    fi
+
     install_systemd_units
 
     echo
@@ -146,8 +180,16 @@ main() {
     echo "Container status:"
     podman ps --filter "pod=${POD_NAME}"
     echo
-    echo "The app is exposed on http://localhost:${HOST_PORT}."
-    echo "The Podman pod is installed as a systemd user service and is enabled to start on reboot."
+
+    if [[ -n "${CF_TUNNEL_TOKEN}" ]]; then
+        echo "The app is reachable only inside the pod at http://localhost:8000."
+        echo "No host port is published by this script."
+        echo "Make sure the Cloudflare Tunnel public hostname points to http://localhost:8000."
+    else
+        echo "The app is exposed on http://localhost:${HOST_PORT}."
+    fi
+
+    echo "The Podman pod and its containers are installed as systemd user services and are enabled to start on reboot."
 }
 
 main "$@"

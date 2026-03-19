@@ -27,9 +27,10 @@ Then open `http://127.0.0.1:8000`.
 This repository includes a helper script that:
 
 1. Builds the local image.
-2. Recreates a Podman pod exposing port `8000`.
-3. Generates systemd user units.
-4. Enables the units so the app returns after reboot.
+2. Recreates a Podman pod.
+3. Optionally starts `cloudflared` in the same pod.
+4. Generates systemd user units.
+5. Enables the units so the containers return after reboot.
 
 Run:
 
@@ -38,7 +39,28 @@ chmod +x scripts/install-fedora-podman.sh
 ./scripts/install-fedora-podman.sh
 ```
 
-The app will listen on `http://0.0.0.0:8000` inside the container and publish the same port on the host.
+Default behavior publishes the app on the host:
+
+```bash
+./scripts/install-fedora-podman.sh
+```
+
+That exposes the app on `http://localhost:8000` by default.
+
+To run the app behind Cloudflare Tunnel without exposing any host port, pass a tunnel token:
+
+```bash
+CF_TUNNEL_TOKEN=your-token ./scripts/install-fedora-podman.sh
+```
+
+In that mode, the script:
+
+- starts the FastAPI app container
+- starts a `cloudflared` container in the same Podman pod
+- does not publish any server port on the Fedora host
+- installs systemd user units so both containers autostart on boot
+
+When using Cloudflare Tunnel, configure the tunnel public hostname service URL as `http://localhost:8000`.
 
 ## Notes
 

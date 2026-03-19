@@ -209,7 +209,7 @@ button:disabled {
 .dashboard-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: 320px;
+  grid-template-rows: 320px auto;
   gap: 16px;
   margin-top: 18px;
 }
@@ -225,6 +225,16 @@ button:disabled {
   border-radius: 26px;
   background: var(--panel-strong);
   padding: 16px;
+}
+
+.upload-panel,
+.info-panel {
+  min-height: 320px;
+}
+
+.preview-card {
+  height: auto;
+  align-self: start;
 }
 
 .panel-header {
@@ -405,9 +415,10 @@ button:disabled {
 
 .preview-frame {
   position: relative;
-  min-height: 0;
-  flex: 1 1 auto;
-  margin-top: auto;
+  min-height: 220px;
+  padding: 12px;
+  flex: 0 0 auto;
+  margin-top: 12px;
   border-radius: 20px;
   border: 1px solid var(--border);
   overflow: hidden;
@@ -429,10 +440,10 @@ button:disabled {
 
 img {
   display: block;
-  width: 100%;
-  height: 100%;
+  width: auto;
+  height: auto;
   max-width: 100%;
-  max-height: 100%;
+  max-height: 420px;
   object-fit: contain;
 }
 
@@ -485,7 +496,7 @@ img {
   }
 
   .dashboard-grid {
-    grid-auto-rows: auto;
+    grid-template-rows: none;
   }
 }
 

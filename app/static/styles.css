@@ -149,6 +149,51 @@ main {
   gap: 4px;
 }
 
+.support-link {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 8px;
+  width: fit-content;
+}
+
+.support-image {
+  display: block;
+  height: 36px;
+  width: auto;
+  max-width: none;
+  max-height: none;
+}
+
+.support-image-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .support-image-light {
+    display: none;
+  }
+
+  :root:not([data-theme="light"]) .support-image-dark {
+    display: block;
+  }
+}
+
+:root[data-theme="dark"] .support-image-light {
+  display: none;
+}
+
+:root[data-theme="dark"] .support-image-dark {
+  display: block;
+}
+
+:root[data-theme="light"] .support-image-light {
+  display: block;
+}
+
+:root[data-theme="light"] .support-image-dark {
+  display: none;
+}
+
 .eyebrow {
   margin: 0 0 8px;
   font-size: 0.78rem;

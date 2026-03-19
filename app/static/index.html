@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Background Remover</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main>
+      <section class="card shell">
+        <div class="header-row">
+          <div>
+            <p class="eyebrow">Studio</p>
+            <h1>Pull the subject forward.</h1>
+            <p class="lede">
+              Drop in a product shot, portrait, or quick mockup and get back a clean transparent PNG without
+              leaving the browser.
+            </p>
+          </div>
+          <button id="theme-toggle" class="theme-toggle" type="button">Dark mode</button>
+        </div>
+
+        <div class="hero-grid">
+          <form id="upload-form" class="upload-panel">
+            <label id="dropzone" class="dropzone" for="image-input">
+              <span class="dropzone-icon">✦</span>
+              <span class="dropzone-title">Drop an image here</span>
+              <span class="dropzone-copy">or click to browse your device</span>
+              <span class="dropzone-meta">PNG / JPG / WEBP · MAX 10MB</span>
+            </label>
+            <input id="image-input" name="image" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+
+            <div class="action-row">
+              <button id="choose-button" class="ghost-button" type="button">Choose image</button>
+              <button id="submit-button" type="submit">Remove background</button>
+            </div>
+
+            <div id="file-chip" class="file-chip" hidden>
+              <span id="file-name">No file selected</span>
+              <span id="file-size"></span>
+            </div>
+
+            <p id="status" class="status" aria-live="polite">Ready when you are.</p>
+          </form>
+
+          <aside class="info-panel">
+            <p class="eyebrow">Flow</p>
+            <ol class="step-list">
+              <li>Drop a clean source image with a readable subject.</li>
+              <li>The remover isolates the foreground and preserves transparency.</li>
+              <li>Preview the result and download a PNG cutout.</li>
+            </ol>
+            <div class="note-box">
+              <p class="note-label">Best with</p>
+              <p>Headshots, packshots, shoes, gadgets, and simple lifestyle images with visible edges.</p>
+            </div>
+          </aside>
+        </div>
+
+        <section class="preview-grid" aria-label="Image previews">
+          <article class="preview-card">
+            <div class="preview-header">
+              <p class="eyebrow">Original</p>
+              <span id="original-meta" class="meta-text">Waiting for upload</span>
+            </div>
+            <div class="preview-frame">
+              <img id="original-preview" alt="Original preview" hidden />
+              <p id="original-placeholder" class="placeholder-copy">Your uploaded image will appear here.</p>
+            </div>
+          </article>
+
+          <article class="preview-card">
+            <div class="preview-header">
+              <p class="eyebrow">Cutout</p>
+              <button id="download-button" class="ghost-button" type="button" disabled>Download PNG</button>
+            </div>
+            <div class="preview-frame checkerboard">
+              <img id="result-preview" alt="Background removed preview" hidden />
+              <p id="result-placeholder" class="placeholder-copy">The transparent result will land here.</p>
+            </div>
+          </article>
+        </section>
+      </section>
+    </main>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

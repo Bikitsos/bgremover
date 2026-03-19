@@ -141,7 +141,7 @@ main {
   display: flex;
   align-items: start;
   justify-content: space-between;
-  gap: 24px;
+  gap: 18px;
 }
 
 .eyebrow {
@@ -155,17 +155,17 @@ main {
 
 h1 {
   margin: 0;
-  max-width: 9ch;
-  font-size: clamp(2.5rem, 5.5vw, 5rem);
-  line-height: 0.92;
+  max-width: 10ch;
+  font-size: clamp(2.2rem, 4.4vw, 4rem);
+  line-height: 0.94;
   letter-spacing: -0.05em;
 }
 
 .lede {
-  margin: 16px 0 0;
-  max-width: 44ch;
-  font-size: 1.02rem;
-  line-height: 1.6;
+  margin: 12px 0 0;
+  max-width: 38ch;
+  font-size: 0.98rem;
+  line-height: 1.5;
   color: var(--muted);
 }
 
@@ -204,8 +204,9 @@ button:disabled {
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.8fr);
-  gap: 20px;
-  margin-top: 30px;
+  align-items: start;
+  gap: 18px;
+  margin-top: 22px;
 }
 
 .upload-panel,
@@ -214,17 +215,17 @@ button:disabled {
   border: 1px solid var(--border);
   border-radius: 26px;
   background: var(--panel-strong);
-  padding: 22px;
+  padding: 18px;
 }
 
 .dropzone {
-  min-height: 280px;
+  min-height: 220px;
   border-radius: 24px;
   border: 1.5px dashed var(--border);
   display: grid;
   place-items: center;
-  gap: 10px;
-  padding: 24px;
+  gap: 8px;
+  padding: 18px;
   text-align: center;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent),
@@ -245,16 +246,16 @@ button:disabled {
 .dropzone-icon {
   display: inline-grid;
   place-items: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 18px;
-  font-size: 1.25rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  font-size: 1.05rem;
   border: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.08);
 }
 
 .dropzone-title {
-  font-size: 1.4rem;
+  font-size: 1.22rem;
   font-weight: 700;
   letter-spacing: -0.03em;
 }
@@ -280,7 +281,7 @@ button:disabled {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-top: 18px;
+  margin-top: 14px;
   flex-wrap: wrap;
 }
 
@@ -288,7 +289,7 @@ button:disabled {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-top: 16px;
+  margin-top: 12px;
   padding: 10px 12px;
   border-radius: 999px;
   border: 1px solid var(--border);
@@ -297,7 +298,7 @@ button:disabled {
 
 .status {
   min-height: 1.35rem;
-  margin: 16px 0 0;
+  margin: 12px 0 0;
 }
 
 .status.is-success {
@@ -305,16 +306,16 @@ button:disabled {
 }
 
 .step-list {
-  margin: 18px 0 0;
+  margin: 14px 0 0;
   padding-left: 18px;
   display: grid;
-  gap: 12px;
-  line-height: 1.55;
+  gap: 10px;
+  line-height: 1.45;
 }
 
 .note-box {
-  margin-top: 22px;
-  padding: 16px 18px;
+  margin-top: 18px;
+  padding: 14px 16px;
   border-radius: 20px;
   border: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.06);
@@ -448,7 +449,7 @@ img {
   }
 
   .dropzone {
-    min-height: 240px;
+    min-height: 200px;
   }
 
   .preview-frame {
